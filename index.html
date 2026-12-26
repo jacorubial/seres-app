@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sere's</title>
+<meta name="claude:search" content="Aplicación para una profesora de danza y pilates: arma clases por edad, nivel, duración y objetivo, las guarda por grupo y fecha, y las guía con cronómetro. Incluye un ropero virtual para subir fotos de ropa, recortarlas y probarlas en una figura o foto propia. Portada rosa y bordó como tapa de revista de moda. Planificador de clases, closet digital, armador de looks.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5c0f2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="apple-mobile-web-app-title" content="Sere’s">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <a href="#inicio" class="marca">Sere’s</a>
+  <nav aria-label="Secciones">
+    <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
+    <a href="#danza"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="2"/><path d="M4 7c4 3 7 3 9 2.500 3-.5 5-2 7-4.500M13 9.500L12 14l-5 7M12 14l5 2 3-3"/></svg>Danza</a>
+    <a href="#pilates"><svg viewBox="0 0 24 24"><path d="M2 18h20M4 18v3M20 18v3M3 15h13M20 18V9h-3"/><circle cx="5" cy="11.500" r="1.800"/><path d="M8 13h5l5-6"/></svg>Pilates</a>
+    <a href="#clases"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Clases</a>
+    <a href="#ropero"><svg viewBox="0 0 24 24"><path d="M12 9V7.500a2 2 0 1 0-2-2M12 9l9 7.500c.8.700.3 2-.8 2H3.800c-1.100 0-1.600-1.300-.8-2z"/></svg>Ropero</a>
+  </nav>
+  <button id="musica" type="button" data-a="musica" aria-pressed="false" aria-label="Música de fondo"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span>Música</span></button>
+</header>
+<p id="aviso" role="status" hidden></p>
+<main id="vista"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<datalist id="grupos"></datalist>
+<script src="banco.js"></script>
+<script src="avatar.js"></script>
+<script src="musica.js"></script>
+<script src="local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
