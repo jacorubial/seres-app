@@ -19,6 +19,7 @@ Desde Inicio se puede descargar y restaurar una copia de seguridad.
 | --- | --- |
 | `banco.js` | Ejercicios y armado automático de clases |
 | `avatar.js` | Figura virtual y recorte de fondo |
+| `mascota.js` | Tulín, la mascota y asistente |
 | `musica.js` | Música de fondo |
 | `local.js` | Guardado en el dispositivo |
 | `app.js` | Pantallas |

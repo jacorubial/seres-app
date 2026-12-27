@@ -18,7 +18,7 @@ const M={clases:new Map(),ejercicios:new Map(),prendas:new Map(),looks:new Map()
 let av={...AV0}, foto=null, sel=-1, busca='', grupoSel='', pila={danza:[],pilates:[]};
 let base=null, assets=null, estado='conectando', cargado=false;
 const local=()=>{try{localStorage.setItem('serena-borrador',JSON.stringify(S))}catch{}};
-const toast=(t,ms=3200)=>{const e=$('#toast');e.textContent=t;e.classList.add('ve');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('ve'),ms)};
+const toast=(t,ms=3200)=>{const e=$('#toast');e.textContent=t;e.classList.add('ve');salta();clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('ve'),ms)};
 const aviso=t=>{const e=$('#aviso');e.hidden=!t;e.textContent=t||''};
 const LOCAL=!window.claude?.use;
 const SINP=LOCAL?'Este navegador no permite guardar. Si estás en modo privado, abrí la app en una ventana normal.':'Todavía no podés guardar: pedile a quien te compartió la app que te invite con permiso de Editor.';
@@ -51,8 +51,8 @@ let tAv; const guardarAv=()=>{clearTimeout(tAv);tAv=setTimeout(()=>{const d={...
 const refrescar=k=>{
   const v=vista(); grupos();
   if(v==='inicio'&&(k==='clases'||k==='avatar')) $('#prox')&&($('#prox').innerHTML=proximas());
-  if(v==='clases'&&k==='clases'){$('#sem').innerHTML=semana();lista()}
-  if(v==='ropero'){ if(k==='prendas'){const x=$('#ropa').scrollLeft;pintaRopa();$('#ropa').scrollLeft=x;if(dedos.size||$('#ajus').contains(document.activeElement))soloCapas();else tela()} if(k==='looks')pintaLooks(); if(k==='avatar')tela() }
+  if(v==='clases'&&k==='clases'&&$('#sem')){$('#sem').innerHTML=semana();lista()}
+  if(v==='ropero'&&$('#ropa')){ if(k==='prendas'){const x=$('#ropa').scrollLeft;pintaRopa();$('#ropa').scrollLeft=x;if(dedos.size||$('#ajus').contains(document.activeElement))soloCapas();else tela()} if(k==='looks')pintaLooks(); if(k==='avatar')tela() }
 };
 const grupos=()=>{$('#grupos').innerHTML=[...new Set([...M.clases.values()].map(c=>c.grupo).filter(Boolean))].map(g=>`<option value="${esc(g)}">`).join('')};
 const dos=b=>{if(b.dataset.ok)return true;const t=b.textContent;b.dataset.ok=1;b.textContent='Tocá de nuevo para borrar';setTimeout(()=>{delete b.dataset.ok;b.textContent=t},3000);return false};
@@ -62,7 +62,7 @@ const ordena=a=>a.sort((x,y)=>((x.fecha||'9')+(x.hora||'')).localeCompare((y.fec
 const filaClase=c=>`<button type="button" data-a="abrir" data-id="${esc(c.id)}"><span class="dia">${c.fecha?fecha(c.fecha).getDate():'·'}<small>${c.fecha?esc(dia(c.fecha,{month:'short'})):'sin día'}</small></span><span><b>${esc(c.nombre)}</b><span class="sua">${esc([c.fecha&&dia(c.fecha,{weekday:'long'}),c.hora,c.grupo].filter(Boolean).join(', ')||NIVELES[c.f?.nivel]||'')}</span></span><span class="sua">${c.items.reduce((s,i)=>s+i.m,0)} min</span></button>`;
 const proximas=()=>{const h=iso(),p=ordena([...M.clases.values()].filter(c=>c.fecha>=h)).slice(0,4);
   return p.length?p.map(filaClase).join(''):`<p class="sua">Todavía no hay clases con fecha. Armá una, ponele día y grupo, y aparece acá.</p>`};
-const inicio=()=>`<section class="tapa"><h1 class="nom">Sere’s</h1><img src="serena.webp" alt="Dibujo de Serena de perfil, con el pelo semirrecogido, flequillo y un ramo de rosas"><div class="lat"><a class="btn pri" href="#danza">Clase de danza</a><a class="btn blanco" href="#pilates">Clase de pilates</a></div></section>
+const inicio=()=>`<section class="tapa"><h1 class="nom">Sere’s</h1>${escenaTulines()}<div class="lat"><a class="btn pri" href="#danza">Clase de danza</a><a class="btn blanco" href="#pilates">Clase de pilates</a></div></section>
 <section class="band pila"><h2>Próximas clases</h2><div class="prox" id="prox">${proximas()}</div></section>
 <section class="band guarda"><div class="mus"><h2>Música de fondo</h2><p id="cancion">${cancion()}</p>
 <div class="fila"><span class="btn pri file">Elegir canción del celular<input type="file" id="archivo-musica" accept="audio/*" aria-label="Elegir canción del celular"></span><button type="button" class="txt" data-a="quitar-musica" ${Musica.nombre?'':'hidden'}>Volver al ritmo incluido</button></div>
@@ -121,7 +121,7 @@ const mmss=r=>(r<0?'+':'')+Math.floor(Math.abs(r)/60)+':'+String(Math.abs(r)%60)
 const reloj=()=>{const e=$('.reloj');if(e){e.textContent=mmss(V.r);$('#pasado').textContent=V.r<=0?'Tiempo cumplido. Pasá al siguiente cuando quieras.':''}};
 const pintaVivo=()=>{const {c,i}=V,x=c.items[i],s=c.items[i+1];
   abre(`<div class="cont"><div class="pila"><div class="cab"><b>${BANCO[c.tipo].fases[x.fase]}</b><button type="button" data-a="fin-vivo">Salir</button></div><div class="barra" aria-hidden="true">${c.items.map((y,k)=>`<i class="${k<=i?'ya':''}" style="flex:${y.m}"></i>`).join('')}</div></div>
-  <div class="medio"><div class="reloj" role="timer">${mmss(V.r)}</div><p id="pasado" role="status"></p><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p>${x.mu?`<p><b>${esc(x.mu)}</b></p>`:''}<p class="sig">${s?'Después: '+esc(s.n):'Es el último ejercicio'}</p></div>
+  <div class="medio"><div class="acomp">${tulin({v:i%3,pose:['alto','passe','saluda'][i%3]})}</div><div class="reloj" role="timer">${mmss(V.r)}</div><p id="pasado" role="status"></p><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p>${x.mu?`<p><b>${esc(x.mu)}</b></p>`:''}<p class="sig">${s?'Después: '+esc(s.n):'Es el último ejercicio'}</p></div>
   <div class="fila"><button type="button" data-a="v-ant" ${i?'':'disabled'}>Anterior</button><button type="button" class="pri" data-a="v-play">${V.on?'Pausar':'Empezar'}</button><button type="button" data-a="v-sig">${s?'Siguiente':'Terminar'}</button></div></div>`,'vivo')};
 const irVivo=n=>{V.i=n;V.r=V.c.items[n].m*60;V.t=Date.now()+V.r*1000;pintaVivo()};
 
@@ -222,15 +222,23 @@ const guardaPrenda=async b=>{const s=suavizar(R.alfa,R.W,R.H);let x0=R.W,y0=R.H,
   else{M.prendas.set(p.id,p);toast(SINP,6000)}
   if(vista()==='ropero'){sel=vestir(p);local();pintaRopa();tela()} siguiente()};
 
+/* ---------- Tulín, el asistente ---------- */
+const salta=()=>{const t=$('#tulin');t.classList.remove('salta');void t.offsetWidth;t.classList.add('salta')};
+let nCons=0;
+const globo=()=>{const a=AYUDA[vista()];$('#globo').innerHTML=`<p>${a.c[nCons%a.c.length]}</p><div class="fila">${a.b.map(([k,n])=>k[0]==='#'?`<a class="btn" href="${k}">${n}</a>`:`<button type="button" data-a="${k}">${k==='musica'?(Musica.on?'Apagar música':'Prender música'):n}</button>`).join('')}</div><button type="button" class="txt" data-a="consejo">Otro consejo</button>`};
+const abrirGlobo=v=>{$('#globo').hidden=!v;$('#tulin').setAttribute('aria-expanded',v);if(v)globo()};
+
 /* ---------- Navegación ---------- */
 const VISTAS={inicio,danza:()=>armador('danza'),pilates:()=>armador('pilates'),clases,ropero};
 const vista=()=>{const h=location.hash.slice(1);return VISTAS[h]?h:'inicio'};
-const pinta=(arriba=true)=>{const v=vista();document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+const pinta=(arriba=true)=>{const v=vista();nCons=0;abrirGlobo(false);document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?(a.setAttribute('aria-current','page'),a.append($('#tu-menu'))):a.removeAttribute('aria-current'));
   if(BANCO[v]&&!S[v].cl)armarNueva(v);$('#vista').innerHTML=VISTAS[v]();
   if(BANCO[v])pintaClase(); if(v==='clases')lista(); if(v==='ropero'){sel=-1;pintaRopa();pintaLooks();tela();tocaTela()} if(arriba)scrollTo(0,0)};
 const ir=h=>{if(location.hash==='#'+h)pinta();else location.hash=h};
 
 const A={
+  tulin(){salta();abrirGlobo($('#globo').hidden)},
+  consejo(){nCons++;salta();globo()},
   async copia(){try{const u=URL.createObjectURL(new Blob([await Local.exportar()],{type:'application/json'}));Object.assign(document.createElement('a'),{href:u,download:`seres-${iso()}.json`}).click();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Copia descargada. Contiene tus fotos: guardala en un lugar privado.',5000)}catch{toast('No se pudo armar la copia.')}},
   async musica(){try{await Musica.listo;await Musica.alternar()}catch{toast('No pude reproducir la música. Tocá otra vez.')}pintaMusica()},
   async 'quitar-musica'(){await Musica.quitar();pintaMusica()},
@@ -288,7 +296,7 @@ const A={
 const mover=(n,d)=>{const t=vista(),L=S[t].cl.items;recuerda(t);if(L[n].fase!==L[n+d].fase)L[n].fase=L[n+d].fase;else [L[n],L[n+d]]=[L[n+d],L[n]];local();pintaClase()};
 const filtroRopa=()=>{const s=$('#cats').scrollLeft;pintaRopa();$('#cats').scrollLeft=s};
 const yoVe=()=>{$('#yo-ve').innerHTML=figura(av);guardarAv();tela()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!e.target.closest('#tulin')&&b?.dataset.a!=='consejo'&&!$('#globo').hidden)abrirGlobo(false);if(b&&!b.disabled)A[b.dataset.a]?.(b)});
 document.addEventListener('input',e=>{const x=e.target,d=x.dataset;
   if(x.id==='volumen')Musica.volumen(x.value);
   else if(x.id==='f-grupo'){S[vista()].f.grupo=x.value.trim();local()}
@@ -311,6 +319,7 @@ addEventListener('hashchange',()=>pinta());
 if(LOCAL&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 Musica.listo.then(pintaMusica);
 const arrancar=d=>{let b=d?.S;if(!b){try{b=JSON.parse(localStorage.getItem('serena-borrador'))}catch{}}if(b?.danza?.f&&b?.pilates?.f)S={...S,...b,dia:null,sem:0};pinta(false)};
+$('#tulin').innerHTML=tulin({pose:'saluda'});$('#tu-menu').innerHTML=tulin({pose:'saluda'});$('#tu-logo').innerHTML=tulin();
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(arrancar):arrancar(window.claude?.hot?.data);
 }

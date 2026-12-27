@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-c
 .marca{font:700 25px/1 var(--tit);color:var(--ink);text-decoration:none;padding:10px 0}
 header nav{position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--lin);padding:4px 4px 8px;z-index:9}
 header nav a{display:grid;justify-items:center;gap:2px;padding:7px 0;font-size:13px;font-weight:600;color:var(--sua);text-decoration:none;border-radius:14px}
-header svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+header svg:not(.tu){width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
 header nav a[aria-current]{color:var(--sobre);background:var(--bordo)}
 #musica{padding:0 14px;font-size:15px}#musica[aria-pressed=true]{background:var(--rojo);color:light-dark(#fff,#3a0a1d)}
 #aviso{background:var(--rosa2);padding:10px 16px;font-size:15px}
@@ -32,9 +32,8 @@ header nav a[aria-current]{color:var(--sobre);background:var(--bordo)}
 .fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pila{display:grid;gap:16px;align-content:start}
 .sua{color:var(--sua);font-size:15px}
 /* Portada */
-.tapa{background:var(--rosa);position:relative;overflow:hidden;height:min(118vw,560px)}
+.tapa{background:var(--rosa);position:relative;overflow:hidden;height:min(122vw,560px)}
 .tapa .nom{position:absolute;top:2px;left:0;right:0;text-align:center;font:700 min(29vw,250px)/1 var(--tit);letter-spacing:-.045em;color:light-dark(#5c0f2b,#f4b9b4)}
-.tapa img{position:absolute;bottom:0;left:50%;translate:-50% 0;height:86%;max-width:none}
 .tapa .lat{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:10px;padding:0 16px}
 .tapa .btn{box-shadow:0 3px 14px #3a0a1d44;flex:1;max-width:220px}.tapa .blanco{background:#fff;color:#3a0a1d}
 .prox{display:grid;gap:0}.prox>button{display:grid;grid-template-columns:62px 1fr auto;gap:14px;text-align:left;border-radius:0;background:none;border-bottom:1px solid var(--lin);padding:14px 0;justify-content:stretch}
@@ -90,3 +89,20 @@ dialog.vivo{width:100%;height:100%;border-radius:0;background:#5c0f2b;color:#fff
 }
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 #clase{scroll-margin-top:58px}
+/* Tulín */
+.marca{display:flex;align-items:center;gap:6px}#tu-logo svg{width:36px;height:41px}.marca{padding:2px 0}
+header nav a{position:relative}#tu-menu{position:absolute;top:-25px;left:50%;translate:-50% 0;pointer-events:none}#tu-menu svg{width:32px;height:36px}
+body{padding-bottom:170px}
+#tulin{position:fixed;left:8px;bottom:104px;z-index:8;width:70px;height:80px;padding:0;background:none;border-radius:20px;filter:drop-shadow(0 3px 5px #3a0a1d55)}#tulin svg{width:70px;height:79px}
+#tulin .ojos{transform-origin:100px 86px;animation:pest 5s infinite}#tulin .mano{transform-origin:146px 98px;animation:mano 5s ease-in-out infinite}#tulin.salta{animation:salta .5s}
+@keyframes pest{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}@keyframes mano{0%,70%,100%{transform:none}78%,92%{transform:rotate(-9deg)}85%{transform:rotate(9deg)}}@keyframes salta{40%{transform:translateY(-18px) rotate(-6deg)}75%{transform:scaleY(.93)}}
+#globo{position:fixed;left:16px;bottom:194px;z-index:8;width:min(330px,calc(100vw - 32px));background:var(--bg);border:2px solid var(--bordo);border-radius:20px 20px 20px 4px;padding:14px;display:grid;gap:10px;box-shadow:0 8px 28px #3a0a1d3d}#globo .btn,#globo button:not(.txt){font-size:15px;padding:0 14px}#globo .fila{gap:8px}#globo .txt{justify-self:start}
+#toast{left:86px;right:16px;translate:0 20px;bottom:118px;max-width:420px}#toast.ve{translate:0 0}
+.esce{position:absolute;inset:27vw 0 0}.esce .fondo{position:absolute;inset:0;width:100%;height:100%}.esce>div{position:absolute}.esce .tu{width:100%;height:auto}
+.t1{width:44%;left:28%;bottom:17%}.t2{width:29%;left:3%;bottom:21%}.t3{width:29%;right:3%;bottom:21%}
+.acomp svg{width:92px;height:104px}
+@media(max-height:640px){.acomp{display:none}}
+@media(min-width:860px){body{padding-bottom:110px}#tu-menu{position:static;translate:none;order:-1}#tu-menu svg{width:27px;height:30px}header nav a[aria-current]>svg{display:none}#tulin{bottom:20px;left:18px;width:88px;height:100px}#tulin svg{width:88px;height:99px}#globo{bottom:130px;left:24px}#toast{bottom:36px;left:120px}
+.esce{inset:170px 0 0}.t1{width:250px;left:calc(50% - 125px);bottom:12%}.t2{width:170px;left:calc(50% - 330px);bottom:17%}.t3{width:170px;right:calc(50% - 330px);bottom:17%}}
+@media(prefers-reduced-motion:reduce){#tulin *,#tulin.salta{animation:none!important}}
+.tapa .nom{z-index:1}.esce>div{z-index:2}.tapa .lat{z-index:3}

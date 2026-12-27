@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Sere's</title>
-<meta name="claude:search" content="Aplicación para una profesora de danza y pilates: arma clases por edad, nivel, duración y objetivo, las guarda por grupo y fecha, y las guía con cronómetro. Incluye un ropero virtual para subir fotos de ropa, recortarlas y probarlas en una figura o foto propia. Portada rosa y bordó como tapa de revista de moda. Planificador de clases, closet digital, armador de looks.">
+<meta name="claude:search" content="Aplicación para una profesora de danza y pilates: arma clases por edad, nivel, duración y objetivo, las guarda por grupo y fecha, y las guía con cronómetro. Incluye un ropero virtual para subir fotos de ropa, recortarlas y probarlas en una figura o foto propia. Portada rosa y bordó con Tulín, un bichito bailarín de tutú que acompaña en todas las pantallas y da consejos. Planificador de clases, closet digital, armador de looks.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#5c0f2b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,7 +15,7 @@
 </head>
 <body>
 <header>
-  <a href="#inicio" class="marca">Sere’s</a>
+  <a href="#inicio" class="marca"><span id="tu-logo"></span>Sere’s</a>
   <nav aria-label="Secciones">
     <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
     <a href="#danza"><svg viewBox="0 0 24 24"><circle cx="13" cy="4.500" r="2"/><path d="M4 7c4 3 7 3 9 2.500 3-.5 5-2 7-4.500M13 9.500L12 14l-5 7M12 14l5 2 3-3"/></svg>Danza</a>
@@ -27,11 +27,15 @@
 </header>
 <p id="aviso" role="status" hidden></p>
 <main id="vista"></main>
+<div id="globo" role="status" hidden></div>
+<button type="button" id="tulin" data-a="tulin" aria-label="Tulín, tu asistente" aria-expanded="false" aria-controls="globo"></button>
+<span id="tu-menu" aria-hidden="true"></span>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="dlg"></dialog>
 <datalist id="grupos"></datalist>
 <script src="banco.js"></script>
 <script src="avatar.js"></script>
+<script src="mascota.js"></script>
 <script src="musica.js"></script>
 <script src="local.js"></script>
 <script src="app.js"></script>
