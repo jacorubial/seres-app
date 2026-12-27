@@ -63,13 +63,14 @@ const filaClase=c=>`<button type="button" data-a="abrir" data-id="${esc(c.id)}">
 const proximas=()=>{const h=iso(),p=ordena([...M.clases.values()].filter(c=>c.fecha>=h)).slice(0,4);
   return p.length?p.map(filaClase).join(''):`<p class="sua">Todavía no hay clases con fecha. Armá una, ponele día y grupo, y aparece acá.</p>`};
 const inicio=()=>`<section class="tapa"><h1 class="nom">Sere’s</h1>${escenaTulines()}<div class="lat"><a class="btn pri" href="#danza">Clase de danza</a><a class="btn blanco" href="#pilates">Clase de pilates</a></div></section>
+${Juego.panel()}
 <section class="band pila"><h2>Próximas clases</h2><div class="prox" id="prox">${proximas()}</div></section>
 <section class="band guarda"><div class="mus"><h2>Música de fondo</h2><p id="cancion">${cancion()}</p>
 <div class="fila"><span class="btn pri file">Elegir canción del celular<input type="file" id="archivo-musica" accept="audio/*" aria-label="Elegir canción del celular"></span><button type="button" class="txt" data-a="quitar-musica" ${Musica.nombre?'':'hidden'}>Volver al ritmo incluido</button></div>
 <label>Volumen<input type="range" id="volumen" min="0" max="1" step=".05" value="${Musica.vol}"></label>
 <p class="sua">La canción queda solo en este dispositivo. Se prende y se apaga con el botón de arriba, en cualquier pantalla.</p></div></section>${LOCAL?`<section class="band"><div class="mus"><h2>Copia de seguridad</h2><p>Todo se guarda solo en este celular. Descargá una copia cada tanto, y usala para pasar la app a otro teléfono.</p><div class="fila"><button type="button" class="pri" data-a="copia">Descargar copia</button><span class="btn file">Restaurar copia<input type="file" id="archivo-copia" accept=".json,application/json" aria-label="Restaurar copia de seguridad"></span></div></div></section>`:''}`;
 const cancion=()=>Musica.nombre?`Suena <b>${esc(Musica.nombre)}</b>.`:'Suena un ritmo house incluido en la app. Para escuchar “Vogue”, elegí tu archivo de la canción.';
-const pintaMusica=()=>{$('#musica').setAttribute('aria-pressed',Musica.on);if($('#cancion')){$('#cancion').innerHTML=cancion();$('[data-a=quitar-musica]').hidden=!Musica.nombre}};
+const pintaMusica=()=>{Juego.ritmo();$('#musica').setAttribute('aria-pressed',Musica.on);if($('#cancion')){$('#cancion').innerHTML=cancion();$('[data-a=quitar-musica]').hidden=!Musica.nombre}};
 
 /* ---------- Armador ---------- */
 const chips=(t,campo,ops)=>{const v=S[t].f[campo];return `<div class="chips">${Object.entries(ops).map(([k,n])=>`<button type="button" data-a="chip" data-c="${campo}" data-v="${k}" aria-pressed="${Array.isArray(v)?v.includes(k):String(v)===k}">${n}</button>`).join('')}</div>`};
@@ -122,7 +123,7 @@ const reloj=()=>{const e=$('.reloj');if(e){e.textContent=mmss(V.r);$('#pasado').
 const pintaVivo=()=>{const {c,i}=V,x=c.items[i],s=c.items[i+1];
   abre(`<div class="cont"><div class="pila"><div class="cab"><b>${BANCO[c.tipo].fases[x.fase]}</b><button type="button" data-a="fin-vivo">Salir</button></div><div class="barra" aria-hidden="true">${c.items.map((y,k)=>`<i class="${k<=i?'ya':''}" style="flex:${y.m}"></i>`).join('')}</div></div>
   <div class="medio"><div class="acomp">${tulin({v:i%3,pose:['alto','passe','saluda'][i%3]})}</div><div class="reloj" role="timer">${mmss(V.r)}</div><p id="pasado" role="status"></p><h2>${esc(x.n)}</h2><p>${esc(x.d)}</p>${x.mu?`<p><b>${esc(x.mu)}</b></p>`:''}<p class="sig">${s?'Después: '+esc(s.n):'Es el último ejercicio'}</p></div>
-  <div class="fila"><button type="button" data-a="v-ant" ${i?'':'disabled'}>Anterior</button><button type="button" class="pri" data-a="v-play">${V.on?'Pausar':'Empezar'}</button><button type="button" data-a="v-sig">${s?'Siguiente':'Terminar'}</button></div></div>`,'vivo')};
+  <div class="fila"><button type="button" data-a="v-ant" ${i?'':'disabled'}>Anterior</button><button type="button" class="pri" data-a="v-play">${V.on?'Pausar':'Empezar'}</button><button type="button" data-a="v-sig">${s?'Siguiente':'Terminar'}</button></div></div>`,'vivo');Juego.vestir();Juego.acompa(V.on);const ac=$('.acomp');ac.onclick=()=>Juego.mover(ac)};
 const irVivo=n=>{V.i=n;V.r=V.c.items[n].m*60;V.t=Date.now()+V.r*1000;pintaVivo()};
 
 /* ---------- Clases ---------- */
@@ -233,11 +234,12 @@ const VISTAS={inicio,danza:()=>armador('danza'),pilates:()=>armador('pilates'),c
 const vista=()=>{const h=location.hash.slice(1);return VISTAS[h]?h:'inicio'};
 const pinta=(arriba=true)=>{const v=vista();nCons=0;abrirGlobo(false);document.querySelectorAll('header nav a').forEach(a=>a.hash==='#'+v?(a.setAttribute('aria-current','page'),a.append($('#tu-menu'))):a.removeAttribute('aria-current'));
   if(BANCO[v]&&!S[v].cl)armarNueva(v);$('#vista').innerHTML=VISTAS[v]();
-  if(BANCO[v])pintaClase(); if(v==='clases')lista(); if(v==='ropero'){sel=-1;pintaRopa();pintaLooks();tela();tocaTela()} if(arriba)scrollTo(0,0)};
+  if(BANCO[v])pintaClase(); if(v==='clases')lista(); if(v==='ropero'){sel=-1;pintaRopa();pintaLooks();tela();tocaTela()} Juego.salir();if(v==='inicio')Juego.escena();if(arriba)scrollTo(0,0)};
 const ir=h=>{if(location.hash==='#'+h)pinta();else location.hash=h};
 
 const A={
-  tulin(){salta();abrirGlobo($('#globo').hidden)},
+  tulin(){const n=$('#globo').hidden;Juego.mover($('#tulin'));abrirGlobo(n)},
+  baile(){Juego.baile()},lluvia(){Juego.lluvia()},vestuario(){Juego.vestuario()},sonidos(){Juego.sonidos()},
   consejo(){nCons++;salta();globo()},
   async copia(){try{const u=URL.createObjectURL(new Blob([await Local.exportar()],{type:'application/json'}));Object.assign(document.createElement('a'),{href:u,download:`seres-${iso()}.json`}).click();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Copia descargada. Contiene tus fotos: guardala en un lugar privado.',5000)}catch{toast('No se pudo armar la copia.')}},
   async musica(){try{await Musica.listo;await Musica.alternar()}catch{toast('No pude reproducir la música. Tocá otra vez.')}pintaMusica()},
@@ -262,8 +264,8 @@ const A={
   vivo(){vivo(limpio(S[vista()].cl))},
   dar(b){const c=M.clases.get(b.dataset.id);if(c?.items.length)vivo(limpio(c))},
   'fin-vivo'(){$('#dlg').close()},
-  'v-play'(){V.on=!V.on;if(V.on)V.t=Date.now()+V.r*1000;$('[data-a=v-play]').textContent=V.on?'Pausar':'Seguir'},
-  'v-ant'(){irVivo(V.i-1)},'v-sig'(){V.i<V.c.items.length-1?irVivo(V.i+1):$('#dlg').close()},
+  'v-play'(){V.on=!V.on;if(V.on)V.t=Date.now()+V.r*1000;$('[data-a=v-play]').textContent=V.on?'Pausar':'Seguir';Juego.acompa(V.on)},
+  'v-ant'(){irVivo(V.i-1)},'v-sig'(){V.i<V.c.items.length-1?irVivo(V.i+1):($('#dlg').close(),Juego.festejo(),toast('¡Clase terminada! Aplausos para vos.'))},
   abrir(b){const c=limpio(M.clases.get(b.dataset.id));recuerda(c.tipo);S[c.tipo].cl=c;S[c.tipo].f={...S[c.tipo].f,...c.f,grupo:c.grupo};local();ir(c.tipo);requestAnimationFrame(()=>setTimeout(()=>innerWidth<860&&$('#clase')?.scrollIntoView(),60))},
   async duplicar(b){const c={...limpio(M.clases.get(b.dataset.id)),id:nid(),fecha:'',hora:'',notas:'',creada:iso()};c.nombre+=' (copia)';if(await guardar('clases',c))toast('Copia creada, sin fecha');lista()},
   'borrar-clase'(b){if(dos(b)){borrar('clases',b.dataset.id);$('#sem').innerHTML=semana();lista()}},
@@ -319,7 +321,7 @@ addEventListener('hashchange',()=>pinta());
 if(LOCAL&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 Musica.listo.then(pintaMusica);
 const arrancar=d=>{let b=d?.S;if(!b){try{b=JSON.parse(localStorage.getItem('serena-borrador'))}catch{}}if(b?.danza?.f&&b?.pilates?.f)S={...S,...b,dia:null,sem:0};pinta(false)};
-$('#tulin').innerHTML=tulin({pose:'saluda'});$('#tu-menu').innerHTML=tulin({pose:'saluda'});$('#tu-logo').innerHTML=tulin();
+$('#tulin').innerHTML=tulin({pose:'saluda'});$('#tu-menu').innerHTML=tulin({pose:'saluda'});$('#tu-logo').innerHTML=tulin();Juego.iniciar({tulin:$('#tulin'),toast,alMusica:()=>pintaMusica()});
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(arrancar):arrancar(window.claude?.hot?.data);
 }

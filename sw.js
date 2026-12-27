@@ -1,5 +1,5 @@
 /* Primero internet, para tener siempre la última versión; si no hay, lo guardado. */
-const C='seres-v2', A=['./','index.html','estilo.css','banco.js','avatar.js','musica.js','local.js','app.js','mascota.js','manifest.webmanifest','icono-192.png','icono-512.png'];
+const C='seres-v3', A=['./','index.html','estilo.css','banco.js','avatar.js','musica.js','local.js','app.js','mascota.js','juego.js','manifest.webmanifest','icono-192.png','icono-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('seres-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

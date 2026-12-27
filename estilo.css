@@ -106,3 +106,19 @@ body{padding-bottom:170px}
 .esce{inset:170px 0 0}.t1{width:250px;left:calc(50% - 125px);bottom:12%}.t2{width:170px;left:calc(50% - 330px);bottom:17%}.t3{width:170px;right:calc(50% - 330px);bottom:17%}}
 @media(prefers-reduced-motion:reduce){#tulin *,#tulin.salta{animation:none!important}}
 .tapa .nom{z-index:1}.esce>div{z-index:2}.tapa .lat{z-index:3}
+/* Bichitos interactivos */
+.bicho,#tulin{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}.bicho{border-radius:40px}.bicho.sube,#tulin.sube{cursor:grabbing;z-index:12!important}
+.tu{overflow:visible}.feliz{display:none}.mimo .feliz,.duerme .feliz{display:inline}.mimo .ojos,.duerme .ojos{display:none}.mira{transition:transform .12s}
+.bicho .ojos{transform-origin:100px 86px;animation:pest 4.600s infinite}.t2 .ojos{animation-delay:1.300s}.t3 .ojos{animation-delay:2.400s}
+.mimo{animation:ronron .28s infinite alternate}.sube>.tu{animation:cuelga .5s infinite alternate ease-in-out;transform-origin:50% 10%}.duerme>.tu{animation:duerme 2.600s infinite alternate ease-in-out;transform-origin:50% 100%}
+.duerme::after{content:'z z z';position:absolute;top:-6%;right:0;font:700 22px var(--tit);color:var(--bordo)}
+.ritmo .bicho:not(.sube,.mimo,.duerme),.ritmo #tulin:not(.sube,.mimo),.ritmo #tu-menu,.ritmo #tu-logo{animation:compas .526s infinite alternate ease-in-out;transform-origin:50% 100%}
+@keyframes ronron{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}@keyframes cuelga{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}@keyframes duerme{to{transform:scale(1.03,.95)}}@keyframes compas{to{transform:translateY(3%) scale(1.03,.95)}}
+.dice{position:absolute;bottom:101%;left:50%;translate:-50% 0;background:#fff;color:#3a0a1d;font-weight:700;font-size:15px;line-height:1.2;padding:7px 12px;border-radius:14px;width:max-content;max-width:130px;text-align:center;pointer-events:none}
+.chispa{position:fixed;z-index:30;width:26px;height:26px;pointer-events:none}.cae{position:absolute;top:0;width:52px;height:52px;margin-left:-26px;padding:9px;z-index:4;cursor:pointer;touch-action:none}
+.juega{background:#5c0f2b;color:#fff;padding:12px max(16px,calc((100vw - 1160px)/2)) 14px;display:grid;gap:10px}.juega button{background:#7d2543;color:#fff}.juega .pri{background:#ffd35c;color:#3a0a1d}.juega [data-a=sonidos][aria-pressed=false]{text-decoration:line-through;opacity:.75}
+#tulin{bottom:var(--ty,104px)}#globo{bottom:calc(var(--ty,104px) + 90px)}.tu-der #tulin{left:auto;right:8px}.tu-der #globo{left:auto;right:16px;border-radius:20px 20px 4px}.tu-der #toast{left:16px;right:86px}
+.acomp{width:92px;cursor:pointer}
+@media(min-width:860px){#tulin{bottom:var(--ty,20px)}#globo{bottom:calc(var(--ty,20px) + 110px)}}
+@media(prefers-reduced-motion:reduce){.bicho,.bicho *,#tulin,#tu-menu,#tu-logo{animation:none!important}}
+#toast{max-width:min(420px,calc(100vw - 102px))}.cae{z-index:2}
